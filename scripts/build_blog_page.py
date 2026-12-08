@@ -27,14 +27,24 @@ def thumb(no):
     if os.path.exists(path):
         return path
     try:
-        page = get(f"https://m.blog.naver.com/{BLOG}/{no}")
+        try:
+            page = get(f"https://m.blog.naver.com/{BLOG}/{no}")
+        except Exception:
+            page = get(f"https://blog.naver.com/PostView.naver?blogId={BLOG}&logNo={no}")
         m = re.search(r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"', page) or \
             re.search(r'<meta[^>]+content="([^"]+)"[^>]+property="og:image"', page)
         if not m:
             return ""
         url = html.unescape(m.group(1))
-        url = re.sub(r"\?type=\w+", "", url) + "?type=w800"
-        data = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30).read()
+        data = None
+        for u in (url, re.sub(r"\?type=\w+", "", url)):
+            try:
+                data = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30).read()
+                break
+            except Exception as ex:
+                print("img fail", no, u[:120], ex)
+        if not data:
+            return ""
         from PIL import Image
         import io
         im = Image.open(io.BytesIO(data)).convert("RGB")
@@ -104,6 +114,7 @@ def main():
     e = html.escape
     for p in items:
         p["img"] = thumb(p["no"])
+    os.makedirs(THUMBS, exist_ok=True)
     json.dump({p["no"]: p["img"] for p in items if p["img"]}, open(f"{THUMBS}/index.json", "w"), ensure_ascii=False)
     def card(p):
         d = f'<span class="pd">{e(p["desc"])}</span>' if p["desc"] else ""
