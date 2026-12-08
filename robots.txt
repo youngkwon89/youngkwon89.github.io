@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://youngkwon89.github.io/bmw-lets-go-kim/sitemap.xml
