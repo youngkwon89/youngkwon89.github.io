@@ -26,7 +26,9 @@ header p{margin:0;color:var(--mute);font-size:17px}
 .tabs a{text-decoration:none;display:inline-flex;align-items:center;font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
 .tabs a.on{background:var(--b);border-color:var(--b);color:#fff}
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:56px}
-.post{display:flex;flex-direction:column;gap:6px;padding:20px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--card)}
+.post{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--card);overflow:hidden}
+.post img,.noimg{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--floor);display:grid;place-items:center;color:var(--mute);font-weight:700}
+.tx{display:flex;flex-direction:column;gap:6px;padding:16px 20px 20px;flex:1}
 .post[hidden]{display:none}
 .post:hover b{text-decoration:underline;text-underline-offset:4px}
 .pc{font-size:13px;color:var(--b);font-weight:700}

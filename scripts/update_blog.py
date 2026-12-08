@@ -17,6 +17,11 @@ def main():
     req = urllib.request.Request(RSS, headers={"User-Agent": "Mozilla/5.0 (blog-sync)"})
     data = urllib.request.urlopen(req, timeout=30).read()
     items = ET.fromstring(data).findall("./channel/item")
+    import json, os
+    try:
+        imgs = json.load(open("thumbs/index.json"))
+    except Exception:
+        imgs = {}
     cards = []
     for it in items[:MAX]:
         title = clean(it.findtext("title"))
@@ -30,9 +35,12 @@ def main():
         if not title or not link.startswith("https://"):
             continue
         e = html.escape
+        no = link.rstrip("/").rsplit("/", 1)[-1]
+        img = imgs.get(no, "")
+        pic = f'<img src="{e(img)}" alt="{e(title)}" loading="lazy" width="640" height="400">' if img else ""
         cards.append(
-            f'<a class="post" href="{e(link)}" rel="noopener"><span class="pc">{e(cat)}</span>'
-            f'<b>{e(title)}</b><span class="pd">{e(desc)}</span><time>{e(d)}</time></a>'
+            f'<a class="post" href="{e(link)}" rel="noopener">{pic}<span class="tx"><span class="pc">{e(cat)}</span>'
+            f'<b>{e(title)}</b><span class="pd">{e(desc)}</span><time>{e(d)}</time></span></a>'
         )
     if not cards:
         print("no posts parsed; leaving page unchanged")

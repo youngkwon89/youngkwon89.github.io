@@ -129,7 +129,9 @@ h2{font-size:clamp(28px,3.2vw,40px);line-height:1.15;letter-spacing:-.02em;margi
 .models .kind{font-size:13px;color:var(--b);font-weight:700}
 .models p{margin:4px 0 0;color:var(--mute);font-size:15px}
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.post{display:flex;flex-direction:column;gap:6px;padding:20px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--card)}
+.post{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--card);overflow:hidden}
+.post img{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--floor)}
+.post .tx{display:flex;flex-direction:column;gap:6px;padding:16px 20px 20px;flex:1}
 .post:hover b,.post:focus-visible b{text-decoration:underline;text-underline-offset:4px}
 .post .pc{font-size:13px;color:var(--b);font-weight:700}
 .post b{font-size:17px;line-height:1.4}

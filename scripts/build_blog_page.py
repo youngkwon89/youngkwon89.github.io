@@ -19,6 +19,35 @@ def clean(t, n=None):
     t = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t or ""))).strip()
     return t[:n].rstrip() + "…" if n and len(t) > n else t
 
+THUMBS = "thumbs"
+
+def thumb(no):
+    """블로그 글의 대표 사진(og:image)을 받아 thumbs/{no}.jpg로 저장. 이미 있으면 다시 받지 않음."""
+    path = f"{THUMBS}/{no}.jpg"
+    if os.path.exists(path):
+        return path
+    try:
+        page = get(f"https://m.blog.naver.com/{BLOG}/{no}")
+        m = re.search(r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"', page) or \
+            re.search(r'<meta[^>]+content="([^"]+)"[^>]+property="og:image"', page)
+        if not m:
+            return ""
+        url = html.unescape(m.group(1))
+        url = re.sub(r"\?type=\w+", "", url) + "?type=w800"
+        data = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30).read()
+        from PIL import Image
+        import io
+        im = Image.open(io.BytesIO(data)).convert("RGB")
+        w = 640
+        if im.width > w:
+            im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+        os.makedirs(THUMBS, exist_ok=True)
+        im.save(path, "JPEG", quality=78, optimize=True, progressive=True)
+        return path
+    except Exception as e:
+        print("thumb fail", no, e)
+        return ""
+
 def list_posts():
     posts, page = {}, 1
     while page <= 30:
@@ -73,10 +102,15 @@ def main():
         print("nothing fetched; keep old page"); return
     items = sorted(posts.values(), key=lambda p: int(p["no"]), reverse=True)
     e = html.escape
+    for p in items:
+        p["img"] = thumb(p["no"])
+    json.dump({p["no"]: p["img"] for p in items if p["img"]}, open(f"{THUMBS}/index.json", "w"), ensure_ascii=False)
     def card(p):
         d = f'<span class="pd">{e(p["desc"])}</span>' if p["desc"] else ""
-        return (f'<a class="post" href="https://blog.naver.com/{BLOG}/{e(p["no"])}" rel="noopener">'
-                f'<b>{e(p["title"])}</b>{d}<time>{e(p["date"])}</time></a>')
+        img = (f'<img src="{e(p["img"])}" alt="{e(p["title"])}" loading="lazy" width="640" height="400">'
+               if p["img"] else '<span class="noimg">BMW</span>')
+        return (f'<a class="post" href="https://blog.naver.com/{BLOG}/{e(p["no"])}" rel="noopener">{img}'
+                f'<span class="tx"><b>{e(p["title"])}</b>{d}<time>{e(p["date"])}</time></span></a>')
     tpl = open("scripts/blog_template.html", encoding="utf-8").read()
     for k, name in CATS.items():
         sel = [p for p in items if p["cat"] == k]
