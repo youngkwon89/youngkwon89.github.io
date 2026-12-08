@@ -128,6 +128,13 @@ h2{font-size:clamp(28px,3.2vw,40px);line-height:1.15;letter-spacing:-.02em;margi
 .models h3{margin:0;font-size:19px}
 .models .kind{font-size:13px;color:var(--b);font-weight:700}
 .models p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.post{display:flex;flex-direction:column;gap:6px;padding:20px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--card)}
+.post:hover b,.post:focus-visible b{text-decoration:underline;text-underline-offset:4px}
+.post .pc{font-size:13px;color:var(--b);font-weight:700}
+.post b{font-size:17px;line-height:1.4}
+.post .pd{font-size:14px;color:var(--mute)}
+.post time{font-size:13px;color:var(--mute);margin-top:auto}
 .sns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .sns a{display:flex;flex-direction:column;gap:6px;padding:26px 28px;border-radius:8px;text-decoration:none;min-height:150px;justify-content:space-between;color:#fff}
 .sns a.ig{background:linear-gradient(120deg,#8a2be2,#e1306c 55%,#f77737)}
@@ -156,16 +163,16 @@ h2{font-size:clamp(28px,3.2vw,40px);line-height:1.15;letter-spacing:-.02em;margi
 .copy{font:inherit;font-size:13px;font-weight:500;background:none;color:#eceef1;border:1px solid #59606a;border-radius:4px;padding:4px 10px;min-height:32px;cursor:pointer}
 footer{padding:22px max(5vw,16px);font-size:13px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-@media(max-width:960px){.gal figure{flex-basis:calc((100% - 24px)/3)}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.st{grid-template-columns:minmax(0,1fr)}.st li{padding:0 0 22px 58px}.st li::after{top:40px;left:20px;right:auto;bottom:0;width:1.5px;height:auto}}
+@media(max-width:960px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}.gal figure{flex-basis:calc((100% - 24px)/3)}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.st{grid-template-columns:minmax(0,1fr)}.st li{padding:0 0 22px 58px}.st li::after{top:40px;left:20px;right:auto;bottom:0;width:1.5px;height:auto}}
 @media(max-width:720px){.vis{grid-template-columns:minmax(0,1fr)}.sns{grid-template-columns:minmax(0,1fr)}.hero .wrap,.two,.contact .wrap{grid-template-columns:minmax(0,1fr)}.portrait{order:-1;width:min(78%,360px)}.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.gal figure{flex-basis:calc((100% - 12px)/2)}.svc,.models{grid-template-columns:minmax(0,1fr)}.mark small{display:none}.facts b{font-size:18px}}
+@media(max-width:480px){.posts{grid-template-columns:minmax(0,1fr)}.gal figure{flex-basis:calc((100% - 12px)/2)}.svc,.models{grid-template-columns:minmax(0,1fr)}.mark small{display:none}.facts b{font-size:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="mark" href="#top">김영권 과장<small>BMW 의정부 전시장</small></a>
-  <div class="links"><a href="#about">소개</a><a href="#service">상담 분야</a><a href="#delivery">출고 고객</a><a href="#faq">자주 묻는 질문</a><a href="#visit">오시는 길</a><a href="#contact">연락처</a></div>
+  <div class="links"><a href="#about">소개</a><a href="#service">상담 분야</a><a href="#delivery">출고 고객</a><a href="#blog">블로그</a><a href="#faq">자주 묻는 질문</a><a href="#visit">오시는 길</a><a href="#contact">연락처</a></div>
 </div></nav>
 
 <header class="band hero" id="top"><div class="wrap">
@@ -238,6 +245,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   <h2>상담 가능한 주요 모델</h2>
   <p class="sub">BMW 전 차종을 상담해 드립니다. 많이 찾으시는 모델은 다음과 같습니다.</p>
   <div class="models" id="models-grid"></div>
+</div></section>
+
+<section class="band" id="blog"><div class="wrap">
+  <h2>블로그 최신 글</h2>
+  <p class="sub">네이버 블로그에 올린 출고기와 차량 정보가 자동으로 이곳에 올라옵니다.</p>
+  <div class="posts">
+<!--BLOG:START-->
+<a class="post" href="https://blog.naver.com/bmw_lets_go_kim" rel="noopener"><span class="pc">네이버 블로그</span><b>BMW 출고기와 차량 정보 보러 가기</b><span class="pd">새 글을 불러오는 중입니다.</span><time></time></a>
+<!--BLOG:END-->
+  </div>
+  <div class="cta" style="margin-top:20px"><a class="btn" href="https://blog.naver.com/bmw_lets_go_kim" rel="noopener">블로그 전체 보기</a></div>
 </div></section>
 
 <section class="band" id="sns" style="padding-top:0"><div class="wrap">
